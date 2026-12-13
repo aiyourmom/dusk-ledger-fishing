@@ -26,33 +26,41 @@ function seedLedger(entries, gold, castsLeft) {
   });
   game.gold = gold; game.castsLeft = castsLeft;
 }
+// Four staged moments, four different proofs: night cover (complete game on
+// one frame), dawn at the steps (time + spot change what bites), dusk in the
+// channel (tension reading), day-end ledger (what the day was worth).
 function stageShot(name) {
   if (name === 'cover') {
-    seedLedger([['perch', 1.1], ['carp', 2.8], ['needle', 2.1], ['sailfin', 3.4], ['eel', 2.2]], 221, 6);
+    seedLedger([['perch', 1.1], ['carp', 2.8], ['needle', 2.1]], 89, 9);
     game.spot = 2; game.bait = 2; game.ownedBaits = [true, true, true];
-    game.mode = 'reel'; game.fish = speciesById('leviathan'); game.kg = 9.4; game.value = 517;
-    game.progress = 52; game.tension = 66; game.behavior = 'run'; game.castX = 845;
-    game.message = 'The Dawn Leviathan is on the line - ease off while it runs!';
-    juice.splash(618, 512, 52, '#bdf3ff'); juice.ring(618, 528, '#ffffff');
-    juice.burst(618, 440, 26, '#ffc93c', 0.9);
-    juice.floater(760, 318, '9.4 kg!', '#ffc93c', 54);
+    game.mode = 'reel'; game.fish = speciesById('sailfin'); game.kg = 4.6; game.value = 101;
+    game.progress = 30; game.tension = 64; game.behavior = 'run'; game.castX = 845;
+    game.message = 'Crimson Sailfin on the line at dusk - ease off while it runs!';
+    juice.splash(714, 512, 52, '#ffe9b0'); juice.ring(714, 528, '#ffffff');
+    juice.burst(714, 430, 26, '#ff6b5e', 0.9);
+    juice.floater(408, 300, '4.6 kg!', '#ffd98a', 54);
     juice.trauma = 0.35;
-  } else if (name === 'reel') {
-    seedLedger([['carp', 2.2], ['perch', 0.9], ['needle', 1.8]], 93, 8);
-    game.spot = 1; game.bait = 1; game.ownedBaits = [true, true, false];
-    game.mode = 'reel'; game.fish = speciesById('catfish'); game.kg = 5.6; game.value = 134;
-    game.progress = 36; game.tension = 83; game.behavior = 'run'; game.castX = 640;
-    game.message = 'Pearl Whisker Cat is running - holding now will snap the line!';
-    juice.splash(610, 505, 38, '#bdf3ff'); juice.ring(610, 520, '#ffffff');
+  } else if (name === 'dawn') {
+    // the bite itself: dawn at Lantern Steps, bobber plunging, strike window open
+    seedLedger([['carp', 2.6], ['perch', 1.3], ['needle', 2.0], ['sailfin', 3.1], ['eel', 2.4], ['catfish', 4.6], ['carp', 3.3]], 612, 2);
+    game.spot = 0; game.bait = 1; game.ownedBaits = [true, true, true];
+    game.mode = 'bite'; game.fish = speciesById('sailfin'); game.kg = 4.4; game.value = 97;
+    game.castX = 430;
+    game.message = 'BITE at dawn! Strike now - SPACE or click!';
+    juice.splash(430, 455, 46, '#ffe9b0'); juice.ring(430, 468, '#ffffff');
+    juice.burst(430, 420, 20, '#ffd98a', 0.8);
     juice.trauma = 0.3;
-  } else if (name === 'log') {
-    seedLedger([['perch', 1.2], ['carp', 3.1], ['needle', 2.4], ['sailfin', 4.2], ['eel', 2.6], ['ray', 5.8]], 456, 5);
+  } else if (name === 'dusk') {
+    // the catch lands: night moon ray in the ledger, card + highlighted row
+    seedLedger([['perch', 1.2], ['carp', 3.1], ['needle', 2.4], ['sailfin', 4.2], ['ray', 6.4]], 409, 5);
     game.spot = 2; game.bait = 2; game.ownedBaits = [true, true, true];
-    game.mode = 'caught'; game.fish = speciesById('ray'); game.kg = 5.8;
+    game.mode = 'caught'; game.fish = speciesById('ray'); game.kg = 6.4; game.value = 218;
     game.lastCatch = game.log[game.log.length - 1];
-    game.message = 'Indigo Moon Ray in the ledger. The day is adding up.';
-    juice.burst(566, 270, 30, '#ffc93c', 0.9);
-    juice.floater(800, 300, '+197 GOLD', '#ffc93c', 46);
+    game.message = 'Indigo Moon Ray in the ledger - night fish, deep-channel price.';
+    juice.burst(566, 270, 34, '#ffb454', 1.0);
+    juice.splash(700, 512, 36, '#bdf3ff'); juice.ring(700, 528, '#ffffff');
+    juice.floater(566, 118, '+218 GOLD', '#ffc93c', 48);
+    juice.trauma = 0.25;
   } else if (name === 'end') {
     seedLedger([['perch', 1.1], ['carp', 2.9], ['needle', 2.2], ['sailfin', 3.8], ['eel', 2.4], ['catfish', 5.1], ['ray', 6.4], ['carp', 3.3], ['leviathan', 8.7]], 1103, 0);
     game.log[game.log.length - 1].phase = 'DAWN';
@@ -122,7 +130,7 @@ function fishPose() {
   const p = game.progress / 100;
   const x = lerp(game.castX, 408, p);
   const baseY = bobberY(game.castX) + 6;
-  const leap = game.behavior === 'run' ? 128 : game.behavior === 'dive' ? 26 : 74;
+  const leap = game.behavior === 'run' ? 172 : game.behavior === 'dive' ? 26 : 74;
   const y = baseY - leap - Math.sin(time * 5.2) * 16;
   return { x, y };
 }
@@ -133,7 +141,6 @@ function render() {
   const [shx, shy] = juice.shakeOffset();
   ctx.translate(shx, shy);
   drawSkyAndWater(ctx, game, time);
-  drawSpotBuoys(ctx, game, time);
   const hand = drawPierAndAngler(ctx, game, time, tension01);
   let endX = game.castX; let endY = bobberY(game.castX);
   if (game.mode === 'aim' || game.mode === 'charging') { endX = hand.tipX + 26; endY = hand.tipY + 92 + Math.sin(time * 3) * 5; }
@@ -159,6 +166,8 @@ function render() {
     }
     if (game.mode === 'aim' || game.mode === 'charging') drawBobber(ctx, endX, endY, false, time);
   }
+  // spot labels last in the world layer: a leaping fish never hides a label
+  drawSpotBuoys(ctx, game, time);
   juice.drawParticles(ctx);
   ctx.restore();
   if (juice.flash > 0) { ctx.fillStyle = 'rgba(255,240,200,' + (juice.flash * 0.35).toFixed(3) + ')'; ctx.fillRect(0, 84, 952, 564); }

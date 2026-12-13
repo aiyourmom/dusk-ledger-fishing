@@ -57,11 +57,11 @@ export function drawLedgerPanel(ctx, game) {
     const y = BAIT_ROW_Y[i];
     const active = game.bait === i;
     rr(ctx, x - 8, y - 24, 300, 48, 11, active ? 'rgba(255,180,84,0.28)' : 'rgba(255,255,255,0.06)', active ? PAL.amber : 'rgba(255,255,255,0.18)');
-    text(ctx, bait.key + '  ' + bait.name, x + 2, y - 9, 21, active ? PAL.amberLit : PAL.paper, 'left', 800);
+    text(ctx, bait.key + '  ' + bait.name, x + 2, y - 9, 20, active ? PAL.amberLit : PAL.paper, 'left', 800);
     text(ctx, bait.note, x + 2, y + 14, 17, PAL.muted, 'left', 600);
-    text(ctx, game.ownedBaits[i] ? (active ? 'IN USE' : 'OWNED') : bait.price + 'g', x + 284, y, 22, game.ownedBaits[i] ? PAL.good : PAL.gold, 'right');
+    text(ctx, game.ownedBaits[i] ? (active ? 'IN USE' : 'OWNED') : bait.price + 'g', x + 284, y, 20, game.ownedBaits[i] ? PAL.good : PAL.gold, 'right');
   });
-  text(ctx, SPOTS[game.spot].name + ' - ' + SPOTS[game.spot].depth + ' - ' + SPOTS[game.spot].risk, x, 692, 20, PAL.tealLit, 'left', 800);
+  text(ctx, SPOTS[game.spot].name + ' - ' + SPOTS[game.spot].depth + ' - ' + SPOTS[game.spot].risk, x, 692, 18, PAL.tealLit, 'left', 800);
 }
 
 export function drawBottomPrompt(ctx, game) {

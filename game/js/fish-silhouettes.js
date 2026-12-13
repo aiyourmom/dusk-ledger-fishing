@@ -37,7 +37,8 @@ export function drawFish(ctx, sp, x, y, len, squash = 1, wiggle = 0, flash = 0) 
     }
     ctx.beginPath(); ctx.ellipse(-52 * u, 0, 17 * u, 13 * u, 0, 0, Math.PI * 2);
     ctx.fillStyle = c; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = PAL.ink; ctx.stroke();
-    fin(ctx, -6 * u, -14 * u, 30 * u, 20 * u, belly);
+    fin(ctx, -10 * u, -16 * u, 40 * u, 28 * u, belly);
+    fin(ctx, 22 * u, 6 * u, 34 * u, -24 * u, belly);
     eye(ctx, -58 * u, -4 * u, 4.6 * u);
   } else if (sp.shape === 'ray') {
     body(ctx, [[-58 * u, 0], [-18 * u, -34 * u], [30 * u, -26 * u], [52 * u, 4 * u + tailWag], [26 * u, 30 * u], [-24 * u, 32 * u]], c);
@@ -57,7 +58,10 @@ export function drawFish(ctx, sp, x, y, len, squash = 1, wiggle = 0, flash = 0) 
   } else if (sp.shape === 'sailfin') {
     fin(ctx, 30 * u, 0, 36 * u, 30 * u, c); fin(ctx, 30 * u, 6 * u, 36 * u, -28 * u, c);
     body(ctx, [[-46 * u, 0], [-16 * u, -24 * u], [34 * u, -16 * u], [42 * u, 4 * u], [28 * u, 24 * u], [-22 * u, 25 * u]], c);
-    body(ctx, [[-20 * u, -20 * u], [4 * u, -58 * u], [30 * u, -18 * u]], PAL.amber);
+    // the sail is the species: tall amber banner, readable at thumbnail size
+    body(ctx, [[-26 * u, -18 * u], [-2 * u, -74 * u], [34 * u, -16 * u]], PAL.amber);
+    ctx.strokeStyle = PAL.coral; ctx.lineWidth = 4 * u;
+    for (const sx of [-12, 2, 16]) { ctx.beginPath(); ctx.moveTo(sx * u, -20 * u); ctx.lineTo((sx + 6) * u, (-58 + Math.abs(sx)) * u); ctx.stroke(); }
     body(ctx, [[-34 * u, 10 * u], [10 * u, 23 * u], [30 * u, 10 * u], [-4 * u, 2 * u]], belly);
     eye(ctx, -32 * u, -6 * u, 5.4 * u);
   } else if (sp.shape === 'catfish') {
@@ -73,7 +77,7 @@ export function drawFish(ctx, sp, x, y, len, squash = 1, wiggle = 0, flash = 0) 
   } else if (sp.shape === 'leviathan') {
     fin(ctx, 38 * u, 0, 42 * u, 38 * u, PAL.coral); fin(ctx, 38 * u, 8 * u, 42 * u, -34 * u, PAL.coral);
     body(ctx, [[-58 * u, 2 * u], [-30 * u, -32 * u], [26 * u, -30 * u], [48 * u, -2 * u], [34 * u, 32 * u], [-30 * u, 34 * u]], c);
-    for (let i = 0; i < 4; i++) fin(ctx, (-28 + i * 18) * u, -28 * u, 14 * u, 24 * u, PAL.coral, -6 * u);
+    for (let i = 0; i < 4; i++) fin(ctx, (-30 + i * 19) * u, -28 * u, 15 * u, 32 * u, PAL.coral, -7 * u);
     body(ctx, [[-42 * u, 14 * u], [8 * u, 32 * u], [34 * u, 14 * u], [-6 * u, 4 * u]], belly);
     ctx.fillStyle = PAL.coral;
     ctx.beginPath(); ctx.arc(-6 * u, -8 * u, 7 * u, 0, Math.PI * 2); ctx.fill();
